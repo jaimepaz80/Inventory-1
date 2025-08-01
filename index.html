@@ -297,31 +297,29 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
-        const FOOD_ATTRIBUTES = {
-            proteins: ["25", "28", "30", "35", "40", "45", "50"],
-            pellets: [
-                { name: "400-600 um", id: "400_600um" },
-                { name: "600-850 um", id: "600_850um" },
-                { name: "850-1200 um", id: "850_1200um" },
-                { name: "1200-1800 um", id: "1200_1800um" },
-                { name: "2.4 mm", id: "2_4mm" },
-                { name: "2.5 mm", id: "2_5mm" },
-                { name: "3.2 mm", id: "3_2mm" }
-            ]
-        };
-
-        const ALL_FOOD_TYPES = (() => {
-            const combinations = [];
-            FOOD_ATTRIBUTES.proteins.forEach(p => {
-                FOOD_ATTRIBUTES.pellets.forEach(pellet => {
-                    combinations.push({
-                        id: `p${p}_${pellet.id}`,
-                        name: `${p}% / ${pellet.name}`
-                    });
-                });
-            });
-            return combinations;
-        })();
+        const ALL_FOOD_TYPES = [
+            { id: "p25_2_4mm", name: "25% / 2.4 mm" },
+            { id: "p25_2_5mm", name: "25% / 2.5 mm" },
+            { id: "p25_3_2mm", name: "25% / 3.2 mm" },
+            { id: "p28_2_4mm", name: "28% / 2.4 mm" },
+            { id: "p28_2_5mm", name: "28% / 2.5 mm" },
+            { id: "p28_3_2mm", name: "28% / 3.2 mm" },
+            { id: "p30_2_4mm", name: "30% / 2.4 mm" },
+            { id: "p30_2_5mm", name: "30% / 2.5 mm" },
+            { id: "p30_3_2mm", name: "30% / 3.2 mm" },
+            { id: "p35_2_4mm", name: "35% / 2.4 mm" },
+            { id: "p35_2_5mm", name: "35% / 2.5 mm" },
+            { id: "p35_3_2mm", name: "35% / 3.2 mm" },
+            { id: "p40_1200_1800um", name: "40% / 1200-1800 um" },
+            { id: "p40_2_4mm", name: "40% / 2.4 mm" },
+            { id: "p40_2_5mm", name: "40% / 2.5 mm" },
+            { id: "p40_3_2mm", name: "40% / 3.2 mm" },
+            { id: "p45_400_600um", name: "45% / 400-600 um" },
+            { id: "p45_600_850um", name: "45% / 600-850 um" },
+            { id: "p45_850_1200um", name: "45% / 850-1200 um" },
+            { id: "p45_1200_1800um", name: "45% / 1200-1800 um" },
+            { id: "p50_400_600um", name: "50% / 400-600 um" }
+        ];
         
         const FOOD_TYPE_MAP = new Map(ALL_FOOD_TYPES.map(ft => [ft.id, ft.name]));
 
